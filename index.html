@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checklist de Gestão de Imóveis</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="images/logo.png" alt="Logo da Imobiliária" class="logo">
+        </div>
+    </header>
+
+    <main id="app">
+        <div id="property-list-screen" class="screen active">
+            <div class="container">
+                <h2>Meus Imóveis</h2>
+                <button id="add-property-btn" class="add-main-btn">Adicionar Novo Imóvel</button>
+                
+                <div class="actions-toolbar">
+                    <div class="backup-actions">
+                        <button id="export-data-btn" class="btn-secondary">Exportar (Backup)</button>
+                        <button id="import-data-btn" class="btn-secondary">Importar</button>
+                        <input type="file" id="import-file-input" accept=".json" hidden>
+                    </div>
+                    <div class="search-bar">
+                        <input type="search" id="search-property-input" placeholder="Pesquisar imóvel...">
+                    </div>
+                </div>
+                <ul id="properties-list"></ul>
+            </div>
+        </div>
+
+        <div id="checklist-screen" class="screen">
+            <div class="container-full">
+                <div class="checklist-header">
+                    <div class="checklist-title-container">
+                        <h2 id="checklist-title">Checklist para: </h2>
+                        <span id="checklist-time-remaining"></span>
+                    </div>
+                    <div>
+                        <button id="print-checklist-btn" class="btn-secondary">🖨️ Imprimir</button>
+                        <button id="back-to-properties-btn"> &larr; Voltar</button>
+                    </div>
+                </div>
+                <div class="input-group task-input-group">
+                    <input type="text" id="new-task-name" placeholder="Nome da nova tarefa...">
+                    <button id="add-task-btn">Adicionar Tarefa</button>
+                </div>
+                <div class="table-container">
+                    <table id="checklist-table">
+                        <thead></thead>
+                        <tbody id="checklist-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <div id="custom-modal-overlay" class="hidden">
+        <div id="custom-modal">
+            <h3 id="modal-title">Título do Modal</h3>
+            <div id="modal-content"></div> 
+            <div class="modal-actions">
+                <button id="modal-cancel-btn" class="btn-secondary">Cancelar</button>
+                <button id="modal-confirm-btn">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="print-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
